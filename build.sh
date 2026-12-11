@@ -89,7 +89,8 @@ pnpm build
 echo 'running page build successfully.'
 
 git add .
-git commit -m 'sync and update data'
+# 没有新数据时 commit 会以 exit 1 退出，不能让 set -e 中止整个发布流程
+git commit -m 'sync and update data' || echo 'no changes to commit, skip commit'
 git push
 
 # coscli cp -r dist cos://hk//running
