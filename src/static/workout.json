@@ -5219,5 +5219,28 @@
     "elevation_gain": 0.0,
     "elev_high": null,
     "elev_low": null
+  },
+  {
+    "run_id": 321537715,
+    "name": "力量训练",
+    "distance": 0.0,
+    "moving_time": "1:43:58",
+    "elapsed_time": "1:43:58",
+    "type": "WeightTraining",
+    "subtype": "WeightTraining",
+    "start_date": "2026-12-12 02:00:28Z",
+    "start_date_local": "2026-12-12 10:00:28",
+    "location_country": "",
+    "summary_polyline": "",
+    "average_heartrate": 99.0,
+    "max_heartrate": 138.0,
+    "average_speed": 0.0,
+    "max_speed": null,
+    "average_cadence": null,
+    "calories": 309.0,
+    "device_name": "iPhone17,2",
+    "elevation_gain": 0.0,
+    "elev_high": null,
+    "elev_low": null
   }
 ]
