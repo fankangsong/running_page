@@ -5242,5 +5242,28 @@
     "elevation_gain": 0.0,
     "elev_high": null,
     "elev_low": null
+  },
+  {
+    "run_id": 321948898,
+    "name": "其他锻炼",
+    "distance": 0.0,
+    "moving_time": "0:00:15",
+    "elapsed_time": "0:00:15",
+    "type": "Workout",
+    "subtype": "Workout",
+    "start_date": "2026-12-12 09:35:33Z",
+    "start_date_local": "2026-12-12 17:35:33",
+    "location_country": "",
+    "summary_polyline": "",
+    "average_heartrate": null,
+    "max_heartrate": null,
+    "average_speed": 0.0,
+    "max_speed": null,
+    "average_cadence": null,
+    "calories": 1.0,
+    "device_name": "iPhone17,2",
+    "elevation_gain": 0.0,
+    "elev_high": null,
+    "elev_low": null
   }
 ]
