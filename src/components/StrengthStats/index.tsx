@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import AnnualHeatmap, { HeatmapData } from '@/components/AnnualHeatmap';
 import YearSelector from '@/components/YearSelector';
 import CyclingText from '@/components/CyclingText';
 import useWorkouts from '@/hooks/useWorkouts';
+import useWorkoutDetail from '@/hooks/useWorkoutDetail';
 import { Activity, convertMovingTime2Sec } from '@/utils/utils';
 
 const OTHER_TYPE = 'Workout';
@@ -57,6 +59,8 @@ const parseLocalDate = (dateStr: string) => new Date(dateStr.replace(' ', 'T'));
 
 const StrengthStats = () => {
   const workouts = useWorkouts();
+  const { byDate: detailByDate } = useWorkoutDetail();
+  const navigate = useNavigate();
   const currentYear = new Date().getFullYear();
   const [selectedYear, setSelectedYear] = useState(currentYear);
   const [heatmapData, setHeatmapData] = useState<HeatmapData[]>([]);
@@ -206,9 +210,38 @@ const StrengthStats = () => {
         lines.push(`+${detail.typeNames.length - 2} more`);
       }
 
+      // Only hint whether set-by-set details are available; the full detail
+      // lives on its own page reached by clicking the cell.
+      const dayWorkouts = detailByDate.get(date);
+      lines.push(
+        dayWorkouts && dayWorkouts.length > 0
+          ? '↗ 点击查看训练详情'
+          : '· 暂无训练详情'
+      );
+
       return lines;
     },
-    [dayDetails]
+    [dayDetails, detailByDate]
+  );
+
+  // Only days with openGym detail are clickable; navigating opens the
+  // dedicated detail page for that date. Other hotspots keep their original
+  // tooltip and are not clickable (存量热点数据不变).
+  const isDayClickable = useCallback(
+    (date: string): boolean => {
+      const dayWorkouts = detailByDate.get(date);
+      return !!dayWorkouts && dayWorkouts.length > 0;
+    },
+    [detailByDate]
+  );
+
+  const handleDayClick = useCallback(
+    (date: string): void => {
+      if (isDayClickable(date)) {
+        navigate(`/workout/${date}`);
+      }
+    },
+    [isDayClickable, navigate]
   );
 
   return (
@@ -234,6 +267,10 @@ const StrengthStats = () => {
               <h2 className="text-xl md:text-2xl font-black italic uppercase tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-violet-400 to-purple-500">
                 WORKOUT HEATMAP
               </h2>
+              <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider text-violet-300 bg-violet-500/10 border border-violet-500/30">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                Hover to check · Click for details
+              </span>
             </div>
 
             <div className="flex items-start gap-6 flex-wrap">
@@ -327,6 +364,8 @@ const StrengthStats = () => {
             thresholds={TYPE_THRESHOLDS}
             legendItems={TYPE_LEGEND_ITEMS}
             formatTooltip={formatTypeTooltip}
+            isDayClickable={isDayClickable}
+            onDayClick={handleDayClick}
           />
         </div>
       </div>

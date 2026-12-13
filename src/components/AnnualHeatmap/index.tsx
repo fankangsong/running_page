@@ -9,12 +9,14 @@ interface AnnualHeatmapProps {
   year: number;
   data: HeatmapData[];
   onDayClick?: (date: string, value: number) => void;
+  isDayClickable?: (date: string, value: number) => boolean; // Only clickable days show pointer cursor and trigger onDayClick
   isLoading?: boolean;
   animationKey?: string; // Used to trigger re-animation when year changes
   unit?: string; // Tooltip value unit (default 'km')
   thresholds?: number[]; // Legend bucket thresholds (default km thresholds)
   legendItems?: { label: string; title: string; colorClass: string }[];
   formatTooltip?: (value: number, date: string) => string[]; // Custom multi-line tooltip for encoded values
+  renderDayPopup?: (date: string, value: number) => React.ReactNode | null; // Optional rich popup; overrides the plain tooltip when it returns a node
 }
 
 // Animation timing constants (kept in sync with the CSS @keyframes duration)
@@ -38,18 +40,22 @@ const AnnualHeatmap: React.FC<AnnualHeatmapProps> = ({
   year,
   data,
   onDayClick,
+  isDayClickable,
   isLoading,
   animationKey,
   unit = 'km',
   thresholds = DEFAULT_THRESHOLDS,
   legendItems = DEFAULT_LEGEND_ITEMS,
   formatTooltip,
+  renderDayPopup,
 }) => {
   const [hoveredDay, setHoveredDay] = useState<{
     date: string;
     value: number;
     x: number;
     y: number;
+    cellTop: number;
+    cellBottom: number;
   } | null>(null);
 
   const [hoveredLegendIndex, setHoveredLegendIndex] = useState<number | null>(null);
@@ -149,6 +155,8 @@ const AnnualHeatmap: React.FC<AnnualHeatmapProps> = ({
       value,
       x: rect.left + rect.width / 2,
       y: rect.top - 8, // slightly above the cell
+      cellTop: rect.top,
+      cellBottom: rect.bottom,
     });
   };
 
@@ -278,8 +286,15 @@ const AnnualHeatmap: React.FC<AnnualHeatmapProps> = ({
                   }
                 }
 
+                const canClick =
+                  day.isCurrentYear &&
+                  !isLoading &&
+                  day.value > 0 &&
+                  (!isHidden || isCurrentLegendHovered) &&
+                  (!isDayClickable || isDayClickable(day.date || '', day.value));
+
                 const interactionClass = day.isCurrentYear && !isLoading && day.value > 0 && !isHidden
-                  ? 'cursor-pointer hover:ring-1 hover:ring-primary hover:z-10'
+                  ? `${canClick ? 'cursor-pointer' : 'cursor-default'} hover:ring-1 hover:ring-primary hover:z-10`
                   : '';
 
                 return (
@@ -303,13 +318,7 @@ const AnnualHeatmap: React.FC<AnnualHeatmapProps> = ({
                     }}
                     onMouseLeave={handleMouseLeave}
                     onClick={() => {
-                      if (
-                        !isLoading &&
-                        day.isCurrentYear &&
-                        day.date &&
-                        onDayClick &&
-                        (!isHidden || isCurrentLegendHovered)
-                      ) {
+                      if (canClick && day.date && onDayClick) {
                         onDayClick(day.date, day.value);
                       }
                     }}
@@ -368,30 +377,60 @@ const AnnualHeatmap: React.FC<AnnualHeatmapProps> = ({
         </div>
       </div>
 
-      {/* Tooltip */}
-      {hoveredDay && !isLoading && (
-        <div
-          className="fixed z-50 px-3 py-2 text-xs text-primary bg-card border border-gray-800 rounded-md shadow-lg pointer-events-none transform -translate-x-1/2 -translate-y-full whitespace-nowrap"
-          style={{
-            left: hoveredDay.x,
-            top: hoveredDay.y,
-          }}
-        >
-          <div className="font-bold mb-1">{hoveredDay.date}</div>
-          {hoveredDay.value > 0 ? (
-            (formatTooltip
-              ? formatTooltip(hoveredDay.value, hoveredDay.date)
-              : [`${hoveredDay.value.toFixed(1)} ${unit}`]
-            ).map((line, i) => (
-              <div key={i} className={i > 0 ? 'mt-0.5 text-secondary' : ''}>
-                {line}
-              </div>
-            ))
-          ) : (
-            <div>No activity</div>
-          )}
-        </div>
-      )}
+      {/* Tooltip / rich popup */}
+      {hoveredDay && !isLoading && (() => {
+        const richNode =
+          renderDayPopup && hoveredDay.value > 0
+            ? renderDayPopup(hoveredDay.date, hoveredDay.value)
+            : null;
+
+        if (richNode) {
+          // Clamp horizontally; flip below the cell when there isn't room above.
+          const halfW = 170;
+          const clampedX = Math.min(
+            Math.max(hoveredDay.x, halfW + 8),
+            (typeof window !== 'undefined' ? window.innerWidth : 1200) - halfW - 8
+          );
+          const placeBelow = hoveredDay.cellTop < 340;
+          return (
+            <div
+              className="fixed z-[70] pointer-events-none transform -translate-x-1/2"
+              style={{
+                left: clampedX,
+                ...(placeBelow
+                  ? { top: hoveredDay.cellBottom + 10 }
+                  : { top: hoveredDay.cellTop - 10, transform: 'translate(-50%, -100%)' }),
+              }}
+            >
+              {richNode}
+            </div>
+          );
+        }
+
+        return (
+          <div
+            className="fixed z-50 px-3 py-2 text-xs text-primary bg-card border border-gray-800 rounded-md shadow-lg pointer-events-none transform -translate-x-1/2 -translate-y-full whitespace-nowrap"
+            style={{
+              left: hoveredDay.x,
+              top: hoveredDay.y,
+            }}
+          >
+            <div className="font-bold mb-1">{hoveredDay.date}</div>
+            {hoveredDay.value > 0 ? (
+              (formatTooltip
+                ? formatTooltip(hoveredDay.value, hoveredDay.date)
+                : [`${hoveredDay.value.toFixed(1)} ${unit}`]
+              ).map((line, i) => (
+                <div key={i} className={i > 0 ? 'mt-0.5 text-secondary' : ''}>
+                  {line}
+                </div>
+              ))
+            ) : (
+              <div>No activity</div>
+            )}
+          </div>
+        );
+      })()}
     </div>
   );
 };

@@ -19,6 +19,12 @@ FOLDER_DICT = {
 SQL_FILE = os.path.join(parent, "run_page", "data.db")
 JSON_FILE = os.path.join(parent, "src", "static", "activities.json")
 WORKOUT_JSON_FILE = os.path.join(parent, "src", "static", "workout.json")
+# Detail exported from the openGym API for the workout hover popup. Kept
+# separate from WORKOUT_JSON_FILE so the existing heatmap data is untouched.
+WORKOUT_DETAIL_JSON_FILE = os.path.join(
+    parent, "src", "static", "workout-detail.json"
+)
+ENV_FILE = os.path.join(parent, ".env")
 SYNCED_FILE = os.path.join(parent, "imported.json")
 SYNCED_ACTIVITY_FILE = os.path.join(parent, "synced_activity.json")
 

@@ -5,6 +5,7 @@ import { HelmetProvider } from 'react-helmet-async';
 import Index from './pages';
 import Tracks from './pages/Tracks';
 import RunDetail from './pages/RunDetail';
+import WorkoutDetail from './pages/WorkoutDetail';
 import Maps from './pages/maps';
 import Hiking from './pages/hiking';
 import NotFound from './pages/404';
@@ -44,6 +45,10 @@ const routes = createHashRouter([
   {
     path: '/run/:runId',
     element: withOptionalGAPageTracking(<RunDetail />),
+  },
+  {
+    path: '/workout/:date',
+    element: withOptionalGAPageTracking(<WorkoutDetail />),
   },
   {
     path: '*',
