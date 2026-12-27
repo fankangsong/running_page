@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T18:28:54",
+  "generatedAt": "2026-12-27T19:33:11",
   "source": "openGym",
   "byDate": {
     "2026-07-18": [
@@ -8282,7 +8282,6 @@
         "unit": "kg",
         "prs": [
           "0047",
-          "0868",
           "0868"
         ],
         "entries": [
@@ -8579,6 +8578,879 @@
                 "w": 0.0,
                 "r": 12.0,
                 "done": true
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "2026-12-13": [
+      {
+        "id": "watch-CF3ED860-FC13-434B-8E03-03483F8EA3A1",
+        "day": "2026-12-13",
+        "name": "日常无器械",
+        "start": 1797171885194.185,
+        "end": 1797172079975.587,
+        "volume": 0,
+        "unit": "kg",
+        "prs": [],
+        "entries": [
+          {
+            "id": "0662",
+            "name": "push-up",
+            "bodyPart": "chest",
+            "equipment": "body weight",
+            "topWeight": null,
+            "sets": [
+              {
+                "index": 1,
+                "w": 0.0,
+                "r": 25.0,
+                "done": true
+              },
+              {
+                "index": 2,
+                "w": 0.0,
+                "r": 25.0,
+                "done": true
+              },
+              {
+                "index": 3,
+                "w": 0.0,
+                "r": 10.0,
+                "done": false
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "2026-12-14": [
+      {
+        "id": "watch-216F1A2B-E01A-4EF6-970E-076A565AA90D",
+        "day": "2026-12-14",
+        "name": "徒手训练",
+        "start": 1797223707267.2683,
+        "end": 1797224727113.362,
+        "volume": 0,
+        "unit": "kg",
+        "prs": [],
+        "entries": [
+          {
+            "id": "0662",
+            "name": "push-up",
+            "bodyPart": "chest",
+            "equipment": "body weight",
+            "topWeight": null,
+            "sets": [
+              {
+                "index": 1,
+                "w": 0.0,
+                "r": 20.0,
+                "done": true
+              },
+              {
+                "index": 2,
+                "w": 0.0,
+                "r": 20.0,
+                "done": true
+              },
+              {
+                "index": 3,
+                "w": 0.0,
+                "r": 20.0,
+                "done": true
+              }
+            ]
+          },
+          {
+            "id": "0652",
+            "name": "pull-up",
+            "bodyPart": "back",
+            "equipment": "body weight",
+            "topWeight": null,
+            "sets": [
+              {
+                "index": 1,
+                "w": 0.0,
+                "r": 12.0,
+                "done": true
+              },
+              {
+                "index": 2,
+                "w": 0.0,
+                "r": 10.0,
+                "done": true
+              },
+              {
+                "index": 3,
+                "w": 0.0,
+                "r": 10.0,
+                "done": false
+              }
+            ]
+          },
+          {
+            "id": "0473",
+            "name": "hanging pike",
+            "bodyPart": "waist",
+            "equipment": "body weight",
+            "topWeight": null,
+            "sets": [
+              {
+                "index": 1,
+                "w": 0.0,
+                "r": 12.0,
+                "done": true
+              },
+              {
+                "index": 2,
+                "w": 0.0,
+                "r": 12.0,
+                "done": true
+              },
+              {
+                "index": 3,
+                "w": 0.0,
+                "r": 12.0,
+                "done": true
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "2026-12-15": [
+      {
+        "id": "watch-011980CD-F5D6-49A8-B68F-88547E4B30F1",
+        "day": "2026-12-15",
+        "name": "徒手训练",
+        "start": 1797310834430.7673,
+        "end": 1797311646625.1802,
+        "volume": 0,
+        "unit": "kg",
+        "prs": [],
+        "entries": [
+          {
+            "id": "0662",
+            "name": "push-up",
+            "bodyPart": "chest",
+            "equipment": "body weight",
+            "topWeight": null,
+            "sets": [
+              {
+                "index": 1,
+                "w": 0.0,
+                "r": 25.0,
+                "done": true
+              },
+              {
+                "index": 2,
+                "w": 0.0,
+                "r": 25.0,
+                "done": true
+              },
+              {
+                "index": 3,
+                "w": 0.0,
+                "r": 25.0,
+                "done": true
+              }
+            ]
+          },
+          {
+            "id": "0473",
+            "name": "hanging pike",
+            "bodyPart": "waist",
+            "equipment": "body weight",
+            "topWeight": null,
+            "sets": [
+              {
+                "index": 1,
+                "w": 0.0,
+                "r": 12.0,
+                "done": true
+              },
+              {
+                "index": 2,
+                "w": 0.0,
+                "r": 12.0,
+                "done": true
+              },
+              {
+                "index": 3,
+                "w": 0.0,
+                "r": 12.0,
+                "done": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "watch-44724236-09C6-477A-8C0B-2173E8FD1479",
+        "day": "2026-12-15",
+        "name": "腿/核心",
+        "start": 1797339127434.961,
+        "end": 1797342588419.7712,
+        "volume": 5380.0,
+        "unit": "kg",
+        "prs": [
+          "0599",
+          "0770"
+        ],
+        "entries": [
+          {
+            "id": "0599",
+            "name": "lever seated leg curl",
+            "bodyPart": "upper legs",
+            "equipment": "leverage machine",
+            "topWeight": 40.0,
+            "sets": [
+              {
+                "index": 1,
+                "w": 30.0,
+                "r": 12.0,
+                "done": true
+              },
+              {
+                "index": 2,
+                "w": 30.0,
+                "r": 12.0,
+                "done": true
+              },
+              {
+                "index": 3,
+                "w": 40.0,
+                "r": 12.0,
+                "done": true
+              },
+              {
+                "index": 4,
+                "w": 40.0,
+                "r": 12.0,
+                "done": true
+              }
+            ]
+          },
+          {
+            "id": "0586",
+            "name": "lever lying leg curl",
+            "bodyPart": "upper legs",
+            "equipment": "leverage machine",
+            "topWeight": 30.0,
+            "sets": [
+              {
+                "index": 1,
+                "w": 30.0,
+                "r": 12.0,
+                "done": true
+              },
+              {
+                "index": 2,
+                "w": 30.0,
+                "r": 12.0,
+                "done": true
+              },
+              {
+                "index": 3,
+                "w": 30.0,
+                "r": 10.0,
+                "done": true
+              },
+              {
+                "index": 4,
+                "w": 30.0,
+                "r": 10.0,
+                "done": true
+              }
+            ]
+          },
+          {
+            "id": "0473",
+            "name": "hanging pike",
+            "bodyPart": "waist",
+            "equipment": "body weight",
+            "topWeight": null,
+            "sets": [
+              {
+                "index": 1,
+                "w": 0.0,
+                "r": 10.0,
+                "done": true
+              },
+              {
+                "index": 2,
+                "w": 0.0,
+                "r": 10.0,
+                "done": true
+              },
+              {
+                "index": 3,
+                "w": 0.0,
+                "r": 10.0,
+                "done": true
+              }
+            ]
+          },
+          {
+            "id": "0770",
+            "name": "smith squat",
+            "bodyPart": "upper legs",
+            "equipment": "smith machine",
+            "topWeight": 50.0,
+            "sets": [
+              {
+                "index": 1,
+                "w": 40.0,
+                "r": 12.0,
+                "done": true
+              },
+              {
+                "index": 2,
+                "w": 50.0,
+                "r": 8.0,
+                "done": true
+              },
+              {
+                "index": 3,
+                "w": 50.0,
+                "r": 8.0,
+                "done": true
+              },
+              {
+                "index": 4,
+                "w": 50.0,
+                "r": 8.0,
+                "done": true
+              },
+              {
+                "index": 5,
+                "w": 50.0,
+                "r": 6.0,
+                "done": true
+              },
+              {
+                "index": 6,
+                "w": 50.0,
+                "r": 8.0,
+                "done": true
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "2026-12-16": [
+      {
+        "id": "watch-EE0C954D-2CDD-4AD1-920F-C038FA89AB37",
+        "day": "2026-12-16",
+        "name": "徒手训练",
+        "start": 1797396359295.1602,
+        "end": 1797397144289.807,
+        "volume": 0,
+        "unit": "kg",
+        "prs": [],
+        "entries": [
+          {
+            "id": "0662",
+            "name": "push-up",
+            "bodyPart": "chest",
+            "equipment": "body weight",
+            "topWeight": null,
+            "sets": [
+              {
+                "index": 1,
+                "w": 0.0,
+                "r": 25.0,
+                "done": true
+              },
+              {
+                "index": 2,
+                "w": 0.0,
+                "r": 25.0,
+                "done": true
+              },
+              {
+                "index": 3,
+                "w": 0.0,
+                "r": 25.0,
+                "done": true
+              }
+            ]
+          },
+          {
+            "id": "0473",
+            "name": "hanging pike",
+            "bodyPart": "waist",
+            "equipment": "body weight",
+            "topWeight": null,
+            "sets": [
+              {
+                "index": 1,
+                "w": 0.0,
+                "r": 12.0,
+                "done": true
+              },
+              {
+                "index": 2,
+                "w": 0.0,
+                "r": 12.0,
+                "done": true
+              },
+              {
+                "index": 3,
+                "w": 0.0,
+                "r": 12.0,
+                "done": true
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "2026-12-17": [
+      {
+        "id": "watch-04BCE93C-0320-4A29-B800-1EB9E249B07B",
+        "day": "2026-12-17",
+        "name": "徒手训练",
+        "start": 1797483428973.635,
+        "end": 1797485112366.0,
+        "volume": 0,
+        "unit": "kg",
+        "prs": [],
+        "entries": [
+          {
+            "id": "0662",
+            "name": "push-up",
+            "bodyPart": "chest",
+            "equipment": "body weight",
+            "topWeight": null,
+            "sets": [
+              {
+                "index": 1,
+                "w": 0.0,
+                "r": 25.0,
+                "done": true
+              },
+              {
+                "index": 2,
+                "w": 0.0,
+                "r": 25.0,
+                "done": true
+              },
+              {
+                "index": 3,
+                "w": 0.0,
+                "r": 25.0,
+                "done": true
+              }
+            ]
+          },
+          {
+            "id": "0473",
+            "name": "hanging pike",
+            "bodyPart": "waist",
+            "equipment": "body weight",
+            "topWeight": null,
+            "sets": [
+              {
+                "index": 1,
+                "w": 0.0,
+                "r": 12.0,
+                "done": true
+              },
+              {
+                "index": 2,
+                "w": 0.0,
+                "r": 12.0,
+                "done": true
+              },
+              {
+                "index": 3,
+                "w": 0.0,
+                "r": 12.0,
+                "done": true
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "2026-12-21": [
+      {
+        "id": "watch-9DE883FC-8E16-4252-9270-4A07F4FA0FB4",
+        "day": "2026-12-21",
+        "name": "徒手训练",
+        "start": 1797828384721.938,
+        "end": 1797829617750.9138,
+        "volume": 0,
+        "unit": "kg",
+        "prs": [],
+        "entries": [
+          {
+            "id": "0662",
+            "name": "push-up",
+            "bodyPart": "chest",
+            "equipment": "body weight",
+            "topWeight": null,
+            "sets": [
+              {
+                "index": 1,
+                "w": 0.0,
+                "r": 26.0,
+                "done": true
+              },
+              {
+                "index": 2,
+                "w": 0.0,
+                "r": 25.0,
+                "done": true
+              },
+              {
+                "index": 3,
+                "w": 0.0,
+                "r": 25.0,
+                "done": true
+              }
+            ]
+          },
+          {
+            "id": "0652",
+            "name": "pull-up",
+            "bodyPart": "back",
+            "equipment": "body weight",
+            "topWeight": null,
+            "sets": [
+              {
+                "index": 1,
+                "w": 0.0,
+                "r": 10.0,
+                "done": true
+              },
+              {
+                "index": 2,
+                "w": 0.0,
+                "r": 10.0,
+                "done": true
+              },
+              {
+                "index": 3,
+                "w": 0.0,
+                "r": 10.0,
+                "done": true
+              }
+            ]
+          },
+          {
+            "id": "0473",
+            "name": "hanging pike",
+            "bodyPart": "waist",
+            "equipment": "body weight",
+            "topWeight": null,
+            "sets": [
+              {
+                "index": 1,
+                "w": 0.0,
+                "r": 12.0,
+                "done": true
+              },
+              {
+                "index": 2,
+                "w": 0.0,
+                "r": 12.0,
+                "done": true
+              },
+              {
+                "index": 3,
+                "w": 0.0,
+                "r": 12.0,
+                "done": true
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "2026-12-22": [
+      {
+        "id": "watch-7864FEF8-8733-4452-B606-6CEC9B79EAF9",
+        "day": "2026-12-22",
+        "name": "徒手训练",
+        "start": 1797913401842.938,
+        "end": 1797915034907.837,
+        "volume": 0,
+        "unit": "kg",
+        "prs": [],
+        "entries": [
+          {
+            "id": "0251",
+            "name": "chest dip",
+            "bodyPart": "chest",
+            "equipment": "body weight",
+            "topWeight": null,
+            "sets": [
+              {
+                "index": 1,
+                "w": 0.0,
+                "r": 16.0,
+                "done": true
+              },
+              {
+                "index": 2,
+                "w": 0.0,
+                "r": 16.0,
+                "done": true
+              },
+              {
+                "index": 3,
+                "w": 0.0,
+                "r": 12.0,
+                "done": true
+              }
+            ]
+          },
+          {
+            "id": "0652",
+            "name": "pull-up",
+            "bodyPart": "back",
+            "equipment": "body weight",
+            "topWeight": null,
+            "sets": [
+              {
+                "index": 1,
+                "w": 0.0,
+                "r": 10.0,
+                "done": true
+              },
+              {
+                "index": 2,
+                "w": 0.0,
+                "r": 10.0,
+                "done": true
+              },
+              {
+                "index": 3,
+                "w": 0.0,
+                "r": 10.0,
+                "done": true
+              }
+            ]
+          },
+          {
+            "id": "0473",
+            "name": "hanging pike",
+            "bodyPart": "waist",
+            "equipment": "body weight",
+            "topWeight": null,
+            "sets": [
+              {
+                "index": 1,
+                "w": 0.0,
+                "r": 13.0,
+                "done": true
+              },
+              {
+                "index": 2,
+                "w": 0.0,
+                "r": 12.0,
+                "done": true
+              },
+              {
+                "index": 3,
+                "w": 0.0,
+                "r": 12.0,
+                "done": true
+              }
+            ]
+          },
+          {
+            "id": "2963",
+            "name": "captains chair straight leg raise",
+            "bodyPart": "waist",
+            "equipment": "body weight",
+            "topWeight": null,
+            "sets": [
+              {
+                "index": 1,
+                "w": 0.0,
+                "r": 16.0,
+                "done": true
+              },
+              {
+                "index": 2,
+                "w": 0.0,
+                "r": 9.0,
+                "done": true
+              },
+              {
+                "index": 3,
+                "w": 0.0,
+                "r": 10.0,
+                "done": false
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "2026-12-23": [
+      {
+        "id": "watch-5B521915-7156-460C-88FE-39F3B59F0006",
+        "day": "2026-12-23",
+        "name": "徒手训练",
+        "start": 1798000865138.1611,
+        "end": 1798002313893.7822,
+        "volume": 0,
+        "unit": "kg",
+        "prs": [],
+        "entries": [
+          {
+            "id": "0652",
+            "name": "pull-up",
+            "bodyPart": "back",
+            "equipment": "body weight",
+            "topWeight": null,
+            "sets": [
+              {
+                "index": 1,
+                "w": 0.0,
+                "r": 10.0,
+                "done": true
+              },
+              {
+                "index": 2,
+                "w": 0.0,
+                "r": 10.0,
+                "done": true
+              },
+              {
+                "index": 3,
+                "w": 0.0,
+                "r": 10.0,
+                "done": true
+              }
+            ]
+          },
+          {
+            "id": "2963",
+            "name": "captains chair straight leg raise",
+            "bodyPart": "waist",
+            "equipment": "body weight",
+            "topWeight": null,
+            "sets": [
+              {
+                "index": 1,
+                "w": 0.0,
+                "r": 16.0,
+                "done": true
+              },
+              {
+                "index": 2,
+                "w": 0.0,
+                "r": 10.0,
+                "done": true
+              },
+              {
+                "index": 3,
+                "w": 0.0,
+                "r": 16.0,
+                "done": true
+              }
+            ]
+          },
+          {
+            "id": "0251",
+            "name": "chest dip",
+            "bodyPart": "chest",
+            "equipment": "body weight",
+            "topWeight": null,
+            "sets": [
+              {
+                "index": 1,
+                "w": 0.0,
+                "r": 16.0,
+                "done": true
+              },
+              {
+                "index": 2,
+                "w": 0.0,
+                "r": 16.0,
+                "done": true
+              },
+              {
+                "index": 3,
+                "w": 0.0,
+                "r": 16.0,
+                "done": true
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "2026-12-24": [
+      {
+        "id": "watch-7897FB15-1B3E-4EFB-8F34-87AF6077877C",
+        "day": "2026-12-24",
+        "name": "徒手训练",
+        "start": 1798087109704.4583,
+        "end": 1798087671624.5132,
+        "volume": 0,
+        "unit": "kg",
+        "prs": [],
+        "entries": [
+          {
+            "id": "0473",
+            "name": "hanging pike",
+            "bodyPart": "waist",
+            "equipment": "body weight",
+            "topWeight": null,
+            "sets": [
+              {
+                "index": 1,
+                "w": 0.0,
+                "r": 12.0,
+                "done": true
+              },
+              {
+                "index": 2,
+                "w": 0.0,
+                "r": 10.0,
+                "done": true
+              },
+              {
+                "index": 3,
+                "w": 0.0,
+                "r": 12.0,
+                "done": true
+              }
+            ]
+          },
+          {
+            "id": "0473",
+            "name": "hanging pike",
+            "bodyPart": "waist",
+            "equipment": "body weight",
+            "topWeight": null,
+            "sets": [
+              {
+                "index": 1,
+                "w": 0.0,
+                "r": 12.0,
+                "done": true
+              },
+              {
+                "index": 2,
+                "w": 0.0,
+                "r": 10.0,
+                "done": false
+              },
+              {
+                "index": 3,
+                "w": 0.0,
+                "r": 10.0,
+                "done": false
               }
             ]
           }

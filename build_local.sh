@@ -26,6 +26,10 @@ echo '=== 开始本地构建 ==='
 echo '>>> 导入运动数据...'
 python run_page/apple_health_sync.py
 
+# 1.2 同步训练数据（默认来源 opengym；可用 SYNC_SOURCE=interval 显式切回 interval）
+echo '>>> 同步训练数据...'
+python run_page/sync_workout_data.py
+
 # 1.5 导出力量训练数据到 workout.json（WeightTraining/Workout）
 echo '>>> 导出力量训练数据...'
 python run_page/workout_export.py

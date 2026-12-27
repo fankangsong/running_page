@@ -48,9 +48,9 @@ echo 'start syncing strava data.'
 # 且导出 activities.json 时不会被 only_run 过滤（否则 hiking 页数据会缺失）
 $PYTHON run_page/apple_health_sync.py
 
-echo 'start syncing interval.icu data.'
-# 不带 --only-run：增量同步全部类型；only_run=True 会导致导出时剔除非 Run 类型
-$PYTHON run_page/interval_icu_sync.py
+echo 'start syncing workout data (default source: opengym).'
+# 默认从 openGym 同步 workout 数据；如需显式切回 interval，设置 SYNC_SOURCE=interval
+$PYTHON run_page/sync_workout_data.py
 
 echo 'start exporting workout (strength training) data.'
 # 独立导出 WeightTraining/Workout 到 workout.json（力量训练 distance=0，不在 activities.json 链路中）
