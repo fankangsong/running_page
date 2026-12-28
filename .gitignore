@@ -31,3 +31,5 @@ run-build.sh
 coscli_output/
 
 apple-watch-out
+
+.pnpm-store/
