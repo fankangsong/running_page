@@ -19,6 +19,11 @@ trap 'handle_error $LINENO' ERR
 
 cd "$(dirname "$0")"
 
+# 加载环境变量（INTERVAL_ATHLETE_ID / INTERVAL_API_KEY / OPEN_GYM_API_KEY 等）
+if [ -f .env ]; then
+  export $(cat .env | xargs)
+fi
+
 echo '=== 开始本地构建 ==='
 
 # 1. 导入 Apple Health 数据（增量模式，依赖 imported.json 去重）
@@ -26,11 +31,15 @@ echo '=== 开始本地构建 ==='
 echo '>>> 导入运动数据...'
 python run_page/apple_health_sync.py
 
+# 1.1 跑步数据增量同步自 interval.icu（凭据读取 .env），自动跳过 Workout 类型
+echo '>>> 同步 interval.icu 跑步数据...'
+python run_page/interval_icu_sync.py
+
 # 1.2 同步训练数据（默认来源 opengym；可用 SYNC_SOURCE=interval 显式切回 interval）
 echo '>>> 同步训练数据...'
 python run_page/sync_workout_data.py
 
-# 1.5 导出力量训练数据到 workout.json（WeightTraining/Workout）
+# 1.5 导出 workout.json（只从 openGym gym_workouts 表导出；activities 表历史存量数据不动）
 echo '>>> 导出力量训练数据...'
 python run_page/workout_export.py
 

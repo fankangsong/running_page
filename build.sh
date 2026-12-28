@@ -42,18 +42,22 @@ fi
 
 git pull
 
-echo 'start syncing strava data.'
+echo 'start syncing activities (apple health + interval.icu running data).'
 
-# 不带 --only-run：导入全部类型（Hike/Walk/Ride 等），
-# 且导出 activities.json 时不会被 only_run 过滤（否则 hiking 页数据会缺失）
+# 导入 Apple Health 本地文件（Hike/Walk/Ride 等），
+# 不带 --only-run：确保 Hike/Walk/Ride 等类型正常导入与导出
 $PYTHON run_page/apple_health_sync.py
+
+# 跑步数据增量同步自 interval.icu（凭据读取 .env 中的 INTERVAL_ATHLETE_ID / INTERVAL_API_KEY），
+# 自动跳过 Workout 类型（workout 数据由 openGym 提供）
+$PYTHON run_page/interval_icu_sync.py
 
 echo 'start syncing workout data (default source: opengym).'
 # 默认从 openGym 同步 workout 数据；如需显式切回 interval，设置 SYNC_SOURCE=interval
 $PYTHON run_page/sync_workout_data.py
 
 echo 'start exporting workout (strength training) data.'
-# 独立导出 WeightTraining/Workout 到 workout.json（力量训练 distance=0，不在 activities.json 链路中）
+# workout.json 只从 openGym（gym_workouts 表）导出；activities 表历史存量数据不动
 $PYTHON run_page/workout_export.py
 
 # echo "python run_page/strava_sync.py ${STRAVA_CLIENT_ID} ${STRAVA_CLIENT_SECRET} ${STRAVA_REFRESH_TOKEN}"

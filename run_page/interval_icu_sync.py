@@ -27,6 +27,7 @@ Usage:
 注:
     - --full 与 --from/--to 互斥
     - --from 和 --to 必须同时指定
+    - Workout/WeightTraining 类型不拉取（由 openGym 提供），跑步等其他类型正常同步
     - 同步完成后自动生成 src/static/activities.json
 
 API 端点:
@@ -67,6 +68,10 @@ INDOOR_SUB_TYPES = ["Treadmill", "IndoorWalking"]
 
 # Stream types to save from /streams endpoint
 STREAM_TYPES = ["time", "heartrate", "velocity_smooth", "distance", "altitude"]
+
+# Workout 类型的数据由 openGym 提供（workout_export.py 从 gym_workouts 导出），
+# interval 同步不再拉取，历史存量行保留在 activities 表中不动。
+SKIP_WORKOUT_TYPES = {"WeightTraining", "Workout"}
 
 # ID offset to avoid collision with other data sources
 ID_OFFSET = 100_000_000
@@ -501,6 +506,12 @@ def sync_interval_icu(
         RUN_TYPES = {"Run", "VirtualRun", "TrailRun"}
         if only_run and act_type not in RUN_TYPES:
             print(f"    Skipped (type={act_type}, not in run types)")
+            skipped_count += 1
+            continue
+
+        # Workout 类数据只从 openGym 获取，interval 不再拉取
+        if act_type in SKIP_WORKOUT_TYPES:
+            print(f"    Skipped (type={act_type}, workout data comes from openGym)")
             skipped_count += 1
             continue
 
