@@ -5610,5 +5610,28 @@
     "elevation_gain": 0.0,
     "elev_high": null,
     "elev_low": null
+  },
+  {
+    "run_id": "my87fbr3ktx2l",
+    "name": "徒手训练",
+    "distance": 0.0,
+    "moving_time": "0:21:22",
+    "elapsed_time": "0:21:22",
+    "type": "WeightTraining",
+    "subtype": "WeightTraining",
+    "start_date": "2026-12-29 04:26:51+00:00",
+    "start_date_local": "2026-12-29 12:26:51",
+    "location_country": null,
+    "summary_polyline": "",
+    "average_heartrate": null,
+    "max_heartrate": null,
+    "average_speed": 0.0,
+    "max_speed": null,
+    "average_cadence": null,
+    "calories": null,
+    "device_name": null,
+    "elevation_gain": 0.0,
+    "elev_high": null,
+    "elev_low": null
   }
 ]

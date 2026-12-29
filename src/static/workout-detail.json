@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T23:27:44",
+  "generatedAt": "2026-12-29T12:53:39",
   "source": "openGym",
   "byDate": {
     "2026-07-18": [
@@ -9451,6 +9451,101 @@
                 "w": 0.0,
                 "r": 10.0,
                 "done": false
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "2026-12-29": [
+      {
+        "id": "my87fbr3ktx2l",
+        "day": "2026-12-29",
+        "name": "徒手训练",
+        "start": 1798518411327.0,
+        "end": 1798519693543.221,
+        "volume": 0,
+        "unit": "kg",
+        "prs": [],
+        "entries": [
+          {
+            "id": "0652",
+            "name": "pull-up",
+            "bodyPart": "back",
+            "equipment": "body weight",
+            "topWeight": null,
+            "sets": [
+              {
+                "index": 1,
+                "w": 0.0,
+                "r": 12.0,
+                "done": true
+              },
+              {
+                "index": 2,
+                "w": 0.0,
+                "r": 12.0,
+                "done": true
+              },
+              {
+                "index": 3,
+                "w": 0.0,
+                "r": 12.0,
+                "done": true
+              }
+            ]
+          },
+          {
+            "id": "2963",
+            "name": "captains chair straight leg raise",
+            "bodyPart": "waist",
+            "equipment": "body weight",
+            "topWeight": null,
+            "sets": [
+              {
+                "index": 1,
+                "w": 0.0,
+                "r": 16.0,
+                "done": true
+              },
+              {
+                "index": 2,
+                "w": 0.0,
+                "r": 16.0,
+                "done": true
+              },
+              {
+                "index": 3,
+                "w": 0.0,
+                "r": 16.0,
+                "done": true
+              }
+            ]
+          },
+          {
+            "id": "0251",
+            "name": "chest dip",
+            "bodyPart": "chest",
+            "equipment": "body weight",
+            "topWeight": null,
+            "sets": [
+              {
+                "index": 1,
+                "w": 0.0,
+                "r": 16.0,
+                "done": true
+              },
+              {
+                "index": 2,
+                "w": 0.0,
+                "r": 16.0,
+                "done": true
+              },
+              {
+                "index": 3,
+                "w": 0.0,
+                "r": 16.0,
+                "done": true
               }
             ]
           }
